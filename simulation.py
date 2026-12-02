@@ -4,7 +4,7 @@ import numpy as np
 
 np.random.seed(42)
 
-# --- 1. SIMULATIONS- & TECHNIK-PARAMETER ---
+# 1. TECHNIK-PARAMETER
 N_SIM = 20000
 GEN_POWER_KW = 600.0
 DIESEL_TANK_L = 12000.0
