@@ -1,3 +1,5 @@
+"""Monte-Carlo-Simulation für die Projektarbeit."""
+
 from math import gamma
 import matplotlib.pyplot as plt
 import numpy as np
