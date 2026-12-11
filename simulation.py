@@ -12,6 +12,7 @@ GEN_POWER_KW = 600.0  # Leistung pro Generator in kW
 DIESEL_TANK_L = 12000.0  # Dieselvorrat im Tank in Litern
 DIESEL_BASE_L_PER_KWH = 0.27  # Basis-Verbrauch bei Volllast (L/kWh)
 
+<<<<<<< HEAD
 P_START_SUCCESS = 0.96  # Startwahrscheinlichkeit (Bernoulli)
 LAMBDA_RUN_FAIL = 1 / 800.0  # Ausfallrate im Betrieb (Exponential)
 WEIBULL_K = 0.85  # Formparameter Ausfalldauer
@@ -249,3 +250,9 @@ axes[1].grid(True, alpha=0.3)
 
 plt.tight_layout()
 plt.show()
+=======
+P_START_SUCCESS = 0.96
+LAMBDA_RUN_FAIL = 1 / 800.0
+WEIBULL_K = 0.85
+WEIBULL_SCALE = 2.0                 #ich bin da
+>>>>>>> ce00d3cdeedf097bb888ec12c4b1753f795eb21c
