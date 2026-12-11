@@ -15,7 +15,7 @@ LAMBDA_RUN_FAIL = 1 / 800.0  # Ausfallrate im Betrieb (Exponential-Verteilung)
 WEIBULL_K = 0.85  # Formparameter Ausfalldauer
 WEIBULL_SCALE = 2.0  # Skalenparameter Ausfalldauer in Stunden
 
-# Kostenparameter (Zusatzaufgabe)
+# Kostenparameter 
 WARTUNGSKOSTEN_GEN_EUR = 15000.0  # Jährliche Wartungs- & Prüfkosten pro Generator in EUR
 REPARATURKOSTEN_DEFEKT_EUR = 8000.0  # Durchschnittliche Reparaturkosten bei Defekt in EUR
 NETZAUSFAELLE_PRO_JAHR = 2.0  # Erwartete Netzausfälle pro Jahr
