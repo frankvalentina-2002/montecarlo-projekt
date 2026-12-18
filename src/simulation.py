@@ -1,5 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
+import csv
+from pathlib import Path
 
 # Reproducibility
 np.random.seed(42)
@@ -71,3 +73,19 @@ def simulate_system(
             load_factor = min(1.0, max(0.2, demand_kw / available_power))
         else:
             load_factor = 1.0
+        # Part-load penalty & stochastic fuel consumption variation (CRN-compatible)
+        part_load_penalty = 0.04 * (1.0 - load_factor)
+        random_variation = (u_diesel[i] - 0.5) * 0.04
+        effective_consumption_rate = (
+            DIESEL_CONSUMPTION_L_KWH + part_load_penalty + random_variation
+        )
+        fuel_needed = demand_kw * duration * effective_consumption_rate
+
+        # Check critical bottlenecks (1 = system failure)
+        power_shortage = available_power < demand_kw
+        fuel_depletion = fuel_needed > DIESEL_TANK_L
+
+        if power_shortage or fuel_depletion:
+            failures[i] = 1.0
+
+    return failures, mech_defects
