@@ -3,7 +3,7 @@
 ## 1. Research Question
 What is the optimal number of emergency power generators (600 kW each) to minimize total expected costs and outage risks given failure probabilities and fuel consumption?
 
-## 2. Reproduzieren (Reproduction)
+## 2. Reproduction
 * **Python Version:** Python 3.12+ (or 3.14)
 * **Commands from an empty folder to the final results:**
 
@@ -25,7 +25,7 @@ python3 -m venv .venv
 * **95% Bootstrap Confidence Interval (Risk Reduction, $B = 2{,}000$):** `[5.07%, 5.71%]`
 * **Variance Reduction (Antithetic Variates, System $n$):** `SE = 0.1637%` (vs. `0.1641%` Standard MC)
 
-## 4. Model Assumptions and Grenzen (Limitations)
+## 4. Model Assumptions and Limitations
 * **Parameters:** Generator capacity 600 kW, diesel tank volume 12,000 L, full-load fuel consumption 0.27 L/kWh, annual maintenance 15,000 EUR/generator, repair cost 8,000 EUR/defect, expected grid outages 2.0/year.
 * **Distributions:** Start reliability Bernoulli ($p = 0.96$), runtime to failure Exponential ($\lambda = 1/800$), outage duration Weibull ($k = 0.85$, $\text{scale} = 2.0$).
 * **Limitations:** Simplified sinusoidal daily load profile with random noise; no refueling during an ongoing power outage.
