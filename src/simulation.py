@@ -1,26 +1,24 @@
-import matplotlib.patches as patches
-import matplotlib.pyplot as plt
-import numpy as np
 import csv
 from pathlib import Path
+import numpy as np
 
 # Reproducibility
 np.random.seed(42)
 
 # 1. System and Cost Parameters
-NUM_SIMULATIONS = 20000  
-GEN_POWER_KW = 600.0 
-DIESEL_TANK_L = 12000.0  
-DIESEL_CONSUMPTION_L_KWH = 0.27  
+NUM_SIMULATIONS = 20000
+GEN_POWER_KW = 600.0
+DIESEL_TANK_L = 12000.0
+DIESEL_CONSUMPTION_L_KWH = 0.27
 
-START_PROBABILITY = 0.96  
-LAMBDA_RUN_FAIL = 1 / 800.0  
-WEIBULL_K = 0.85 
-WEIBULL_SCALE = 2.0 
+START_PROBABILITY = 0.96
+LAMBDA_RUN_FAIL = 1 / 800.0
+WEIBULL_K = 0.85
+WEIBULL_SCALE = 2.0
 
-MAINTENANCE_COST_GEN_EUR = 15000.0 
-REPAIR_COST_DEFECT_EUR = 8000.0  
-OUTAGES_PER_YEAR = 2.0 
+MAINTENANCE_COST_GEN_EUR = 15000.0
+REPAIR_COST_DEFECT_EUR = 8000.0
+OUTAGES_PER_YEAR = 2.0
 
 # 2. Parameter Validation
 assert NUM_SIMULATIONS > 0, "Number of simulations must be positive."
@@ -74,6 +72,7 @@ def simulate_system(
             load_factor = min(1.0, max(0.2, demand_kw / available_power))
         else:
             load_factor = 1.0
+
         # Part-load penalty & stochastic fuel consumption variation (CRN-compatible)
         part_load_penalty = 0.04 * (1.0 - load_factor)
         random_variation = (u_diesel[i] - 0.5) * 0.04
@@ -90,6 +89,7 @@ def simulate_system(
             failures[i] = 1.0
 
     return failures, mech_defects
+
 
 # 4. COMMON RANDOM NUMBERS (CRN) COMPARISON
 u_outage = np.random.uniform(0, 1, NUM_SIMULATIONS)
@@ -135,7 +135,7 @@ cost_per_pct_point = (
     extra_cost / (mean_diff * 100) if mean_diff > 0 else float("inf")
 )
 
-print("\n MAINTENANCE & REPAIR COSTS")
+print("\nMAINTENANCE & REPAIR COSTS")
 print(f"Expected annual cost System n   (2 gen.): {cost_n:,.2f} EUR")
 print(f"Expected annual cost System n+1 (3 gen.): {cost_n1:,.2f} EUR")
 print(f"Additional annual cost for 3rd generator: {extra_cost:,.2f} EUR / year")
@@ -149,5 +149,5 @@ for b in range(B):
     boot_diffs[b] = np.mean(diff_crn[idx])
 
 ci_low, ci_high = np.percentile(boot_diffs, [2.5, 97.5])
-print("\n BOOTSTRAP 95% CONFIDENCE INTERVAL")
+print("\nBOOTSTRAP 95% CONFIDENCE INTERVAL")
 print(f"95% Bootstrap CI for risk reduction: [{ci_low * 100:.2f}%, {ci_high * 100:.2f}%]")

@@ -1,0 +1,3 @@
+system,num_generators,failure_prob,standard_error,annual_cost_eur
+System n,2,0.0571,0.001641,30076.0
+System n+1,3,0.00325,0.000402,45123.2
