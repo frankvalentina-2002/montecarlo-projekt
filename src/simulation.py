@@ -121,3 +121,33 @@ print("RESULTS (POINT ESTIMATES & STANDARD ERRORS)")
 print(f"Failure probability n   (2 gen.): {mean_n * 100:.2f}% (SE: {se_n * 100:.3f}%)")
 print(f"Failure probability n+1 (3 gen.): {mean_n1 * 100:.2f}% (SE: {se_n1 * 100:.3f}%)")
 print(f"Risk reduction by n+1 (CRN):      {mean_diff * 100:.2f}% (SE: {se_diff_crn * 100:.3f}%)")
+
+# 5. COST-BENEFIT EVALUATION
+cost_n = (2 * MAINTENANCE_COST_GEN_EUR) + (
+    np.mean(defects_n) * REPAIR_COST_DEFECT_EUR * OUTAGES_PER_YEAR
+)
+cost_n1 = (3 * MAINTENANCE_COST_GEN_EUR) + (
+    np.mean(defects_n1) * REPAIR_COST_DEFECT_EUR * OUTAGES_PER_YEAR
+)
+
+extra_cost = cost_n1 - cost_n
+cost_per_pct_point = (
+    extra_cost / (mean_diff * 100) if mean_diff > 0 else float("inf")
+)
+
+print("\n MAINTENANCE & REPAIR COSTS")
+print(f"Expected annual cost System n   (2 gen.): {cost_n:,.2f} EUR")
+print(f"Expected annual cost System n+1 (3 gen.): {cost_n1:,.2f} EUR")
+print(f"Additional annual cost for 3rd generator: {extra_cost:,.2f} EUR / year")
+print(f"Cost per percentage point risk reduction: {cost_per_pct_point:,.2f} EUR")
+
+# 6. BOOTSTRAP CONFIDENCE INTERVAL
+B = 2000
+boot_diffs = np.empty(B)
+for b in range(B):
+    idx = np.random.randint(0, NUM_SIMULATIONS, NUM_SIMULATIONS)
+    boot_diffs[b] = np.mean(diff_crn[idx])
+
+ci_low, ci_high = np.percentile(boot_diffs, [2.5, 97.5])
+print("\n BOOTSTRAP 95% CONFIDENCE INTERVAL")
+print(f"95% Bootstrap CI for risk reduction: [{ci_low * 100:.2f}%, {ci_high * 100:.2f}%]")
