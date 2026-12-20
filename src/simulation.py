@@ -8,19 +8,19 @@ from pathlib import Path
 np.random.seed(42)
 
 # 1. System and Cost Parameters
-NUM_SIMULATIONS = 20000  # Simulation budget
-GEN_POWER_KW = 600.0  # Rated power per generator in kW
-DIESEL_TANK_L = 12000.0  # Diesel fuel tank capacity in liters
-DIESEL_CONSUMPTION_L_KWH = 0.27  # Base fuel consumption at full load (L/kWh)
+NUM_SIMULATIONS = 20000  
+GEN_POWER_KW = 600.0 
+DIESEL_TANK_L = 12000.0  
+DIESEL_CONSUMPTION_L_KWH = 0.27  
 
-START_PROBABILITY = 0.96  # Start reliability (Bernoulli distribution)
-LAMBDA_RUN_FAIL = 1 / 800.0  # Failure rate during operation (Exponential distribution)
-WEIBULL_K = 0.85  # Shape parameter for outage duration
-WEIBULL_SCALE = 2.0  # Scale parameter for outage duration in hours
+START_PROBABILITY = 0.96  
+LAMBDA_RUN_FAIL = 1 / 800.0  
+WEIBULL_K = 0.85 
+WEIBULL_SCALE = 2.0 
 
-MAINTENANCE_COST_GEN_EUR = 15000.0  # Annual maintenance and inspection cost per generator in EUR
-REPAIR_COST_DEFECT_EUR = 8000.0  # Average repair cost per mechanical defect in EUR
-OUTAGES_PER_YEAR = 2.0  # Expected grid outages per year
+MAINTENANCE_COST_GEN_EUR = 15000.0 
+REPAIR_COST_DEFECT_EUR = 8000.0  
+OUTAGES_PER_YEAR = 2.0 
 
 # 2. Parameter Validation
 assert NUM_SIMULATIONS > 0, "Number of simulations must be positive."
