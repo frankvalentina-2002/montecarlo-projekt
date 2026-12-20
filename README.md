@@ -1,7 +1,7 @@
 # Monte Carlo Simulation: Emergency Power System
 
 ## 1. Research Question
-What is the optimal number of emergency power generators (600 kW each) to minimize total expected costs and outage risks given failure probabilities and fuel consumption?
+What is the optimal number of emergency power generators (600 kW each) for a hospital to minimize total expected costs and outage risks given failure probabilities and fuel consumption?
 
 ## 2. Reproduction
 * **Python Version:** Python 3.12+ (or 3.14)
