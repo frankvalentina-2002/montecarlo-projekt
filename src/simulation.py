@@ -1,3 +1,4 @@
+import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import numpy as np
 import csv
@@ -89,3 +90,34 @@ def simulate_system(
             failures[i] = 1.0
 
     return failures, mech_defects
+
+# 4. COMMON RANDOM NUMBERS (CRN) COMPARISON
+u_outage = np.random.uniform(0, 1, NUM_SIMULATIONS)
+u_hour = np.random.uniform(0, 1, NUM_SIMULATIONS)
+u_noise = np.random.normal(0, 50, NUM_SIMULATIONS)
+u_start = np.random.uniform(0, 1, (NUM_SIMULATIONS, 3))
+u_runtime = np.random.uniform(0, 1, (NUM_SIMULATIONS, 3))
+u_diesel = np.random.uniform(0, 1, NUM_SIMULATIONS)
+
+fails_n, defects_n = simulate_system(
+    u_outage, u_hour, u_noise, u_start, u_runtime, u_diesel, num_generators=2
+)
+fails_n1, defects_n1 = simulate_system(
+    u_outage, u_hour, u_noise, u_start, u_runtime, u_diesel, num_generators=3
+)
+
+diff_crn = fails_n - fails_n1
+
+mean_n = np.mean(fails_n)
+se_n = np.std(fails_n, ddof=1) / np.sqrt(NUM_SIMULATIONS)
+
+mean_n1 = np.mean(fails_n1)
+se_n1 = np.std(fails_n1, ddof=1) / np.sqrt(NUM_SIMULATIONS)
+
+mean_diff = np.mean(diff_crn)
+se_diff_crn = np.std(diff_crn, ddof=1) / np.sqrt(NUM_SIMULATIONS)
+
+print("RESULTS (POINT ESTIMATES & STANDARD ERRORS)")
+print(f"Failure probability n   (2 gen.): {mean_n * 100:.2f}% (SE: {se_n * 100:.3f}%)")
+print(f"Failure probability n+1 (3 gen.): {mean_n1 * 100:.2f}% (SE: {se_n1 * 100:.3f}%)")
+print(f"Risk reduction by n+1 (CRN):      {mean_diff * 100:.2f}% (SE: {se_diff_crn * 100:.3f}%)")
