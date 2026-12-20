@@ -31,7 +31,7 @@ python3 -m venv .venv
 * **Limitations:** Simplified sinusoidal daily load profile with random noise; no refueling during an ongoing power outage.
 
 ## 5. Folder Structure (Cookiecutter Data Science)
-* `data/`: Raw and processed data
+* `data/`: Not used (removed; all input data is generated synthetically via Monte Carlo simulation)
 * `reports/`: Generated result tables and figures (`reports/figures/`)
 * `src/`: Simulation source code (`src/simulation.py`)
 * `test/`: Automated reproducibility tests (`test/test_simulation.py`)
