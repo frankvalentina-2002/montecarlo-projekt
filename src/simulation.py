@@ -1,6 +1,9 @@
 import csv
 from pathlib import Path
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 # Reproducibility
 np.random.seed(42)
@@ -151,3 +154,88 @@ for b in range(B):
 ci_low, ci_high = np.percentile(boot_diffs, [2.5, 97.5])
 print("\nBOOTSTRAP 95% CONFIDENCE INTERVAL")
 print(f"95% Bootstrap CI for risk reduction: [{ci_low * 100:.2f}%, {ci_high * 100:.2f}%]")
+# 7. VARIANCE REDUCTION: ANTITHETIC VARIATES
+half_n = NUM_SIMULATIONS // 2
+
+u_outage_h = np.random.uniform(0, 1, half_n)
+u_hour_h = np.random.uniform(0, 1, half_n)
+u_noise_h = np.random.normal(0, 50, half_n)
+u_start_h = np.random.uniform(0, 1, (half_n, 3))
+u_runtime_h = np.random.uniform(0, 1, (half_n, 3))
+u_diesel_h = np.random.uniform(0, 1, half_n)
+
+u_outage_anti = np.concatenate([u_outage_h, 1.0 - u_outage_h])
+u_hour_anti = np.concatenate([u_hour_h, 1.0 - u_hour_h])
+u_noise_anti = np.concatenate([u_noise_h, -u_noise_h])
+u_start_anti = np.concatenate([u_start_h, 1.0 - u_start_h], axis=0)
+u_runtime_anti = np.concatenate([u_runtime_h, 1.0 - u_runtime_h], axis=0)
+u_diesel_anti = np.concatenate([u_diesel_h, 1.0 - u_diesel_h])
+
+fails_n_anti, _ = simulate_system(
+    u_outage_anti,
+    u_hour_anti,
+    u_noise_anti,
+    u_start_anti,
+    u_runtime_anti,
+    u_diesel_anti,
+    num_generators=2,
+)
+pair_means = 0.5 * (fails_n_anti[:half_n] + fails_n_anti[half_n:])
+se_anti = np.std(pair_means, ddof=1) / np.sqrt(half_n)
+
+print("\n--- VARIANCE REDUCTION (ANTITHETIC VARIATES) ---")
+print(f"Standard error Standard MC (System n):  {se_n * 100:.4f}%")
+print(f"Standard error Antithetic  (System n):  {se_anti * 100:.4f}%")
+
+# 8. SAVE CSV TO REPORTS
+root_dir = Path(__file__).resolve().parents[1]
+reports_dir = root_dir / "reports"
+figures_dir = reports_dir / "figures"
+reports_dir.mkdir(parents=True, exist_ok=True)
+figures_dir.mkdir(parents=True, exist_ok=True)
+
+with open(reports_dir / "results.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["system", "num_generators", "failure_prob", "standard_error", "annual_cost_eur"])
+    writer.writerow(["System n", 2, round(mean_n, 6), round(se_n, 6), round(cost_n, 2)])
+    writer.writerow(["System n+1", 3, round(mean_n1, 6), round(se_n1, 6), round(cost_n1, 2)])
+# 9. CREATE & SAVE SUMMARY FIGURE
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5), dpi=150)
+
+# Plot 1: Failure Probability Comparison (n vs. n+1)
+systems = ["System n\n(2 Generators)", "System n+1\n(3 Generators)"]
+probs = [mean_n * 100, mean_n1 * 100]
+errors = [se_n * 100, se_n1 * 100]
+colors = ["#d95f59", "#2b8cbe"]
+
+bars = ax1.bar(systems, probs, yerr=errors, capsize=6, color=colors, width=0.5, edgecolor="black", linewidth=0.8)
+ax1.set_ylabel("Failure Probability (%)")
+ax1.set_title("Hospital Power Outage Risk (n vs. n+1)")
+ax1.set_ylim(0, max(probs) * 1.25)
+ax1.grid(axis="y", linestyle="--", alpha=0.4)
+
+for bar, prob, cost in zip(bars, probs, [cost_n, cost_n1]):
+    ax1.text(
+        bar.get_x() + bar.get_width() / 2,
+        prob + 0.35,
+        f"{prob:.2f}%\n({cost:,.0f} EUR/yr)",
+        ha="center",
+        va="bottom",
+        fontsize=9,
+        fontweight="bold",
+    )
+
+# Plot 2: Bootstrap Distribution of Risk Reduction
+ax2.hist(boot_diffs * 100, bins=30, color="#66c2a5", edgecolor="black", alpha=0.85)
+ax2.axvline(mean_diff * 100, color="#1b7837", linestyle="-", linewidth=2, label=f"Mean: {mean_diff * 100:.2f}%")
+ax2.axvline(ci_low * 100, color="#d95f02", linestyle="--", linewidth=1.8, label=f"95% CI: [{ci_low * 100:.2f}%, {ci_high * 100:.2f}%]")
+ax2.axvline(ci_high * 100, color="#d95f02", linestyle="--", linewidth=1.8)
+ax2.set_xlabel("Risk Reduction (Percentage Points)")
+ax2.set_ylabel("Bootstrap Frequency (B = 2,000)")
+ax2.set_title("Bootstrap 95% Confidence Interval (CRN)")
+ax2.legend(loc="upper right", fontsize=8.5)
+ax2.grid(axis="y", linestyle="--", alpha=0.4)
+
+plt.tight_layout()
+plt.savefig(figures_dir / "simulation_results.png", dpi=150)
+plt.close(fig)
