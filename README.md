@@ -30,10 +30,12 @@ python3 -m venv .venv
 * **Distributions:** Start reliability Bernoulli ($p = 0.96$), runtime to failure Exponential ($\lambda = 1/800$), outage duration Weibull ($k = 0.85$, $\text{scale} = 2.0$).
 * **Limitations:** Simplified sinusoidal daily load profile with random noise; no refueling during an ongoing power outage.
 
-## 5. Folder Structure (Cookiecutter Data Science)
-* `data/`: Not used (removed; all input data is generated synthetically via Monte Carlo simulation)
+## 5. Project Structure
+
+* `data/`: Not used (all input data is generated synthetically via Monte Carlo simulation)
 * `reports/`: Generated result tables and figures (`reports/figures/`)
 * `src/`: Simulation source code (`src/simulation.py`)
 * `test/`: Automated reproducibility tests (`test/test_simulation.py`)
 * `requirements.txt`: Required Python packages (`numpy`, `matplotlib`, `pytest`)
 * `README.md`: Project documentation and reproduction guide
+
