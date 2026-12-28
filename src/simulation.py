@@ -200,7 +200,8 @@ with open(reports_dir / "results.csv", "w", newline="", encoding="utf-8") as f:
     writer.writerow(["system", "num_generators", "failure_prob", "standard_error", "annual_cost_eur"])
     writer.writerow(["System n", 2, round(mean_n, 6), round(se_n, 6), round(cost_n, 2)])
     writer.writerow(["System n+1", 3, round(mean_n1, 6), round(se_n1, 6), round(cost_n1, 2)])
-# 9. CREATE & SAVE SUMMARY FIGURE (Modern & Clean, No Red/Green)
+
+# 9. CREATE & SAVE SUMMARY FIGURE (No red and green for color blind people)
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
@@ -211,14 +212,14 @@ plt.rcParams.update({
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.8), dpi=300)
 fig.patch.set_facecolor("white")
 
-# Palette: Slate, Royal Blue, Indigo/Violet (zero red or green)
-COLOR_BASE = "#64748b"      # Slate gray for baseline (System n)
-COLOR_IMPROVED = "#2563eb"  # Royal blue for upgraded system (System n+1)
-COLOR_HIST = "#93c5fd"      # Soft sky blue for histogram bars
-COLOR_ACCENT = "#4f46e5"    # Deep indigo for mean/CI lines
-COLOR_TEXT = "#1e293b"      # Dark slate for crisp text
+# Palette: 
+COLOR_BASE = "#64748b"      
+COLOR_IMPROVED = "#2563eb"  
+COLOR_HIST = "#93c5fd"      
+COLOR_ACCENT = "#4f46e5"    
+COLOR_TEXT = "#1e293b"      
 
-# --- Plot 1: Failure Probability Comparison (n vs. n+1) ---
+# Plot 1: Failure Probability Comparison (n vs. n+1)
 systems = ["System n\n(2 Generators)", "System n+1\n(3 Generators)"]
 probs = [mean_n * 100, mean_n1 * 100]
 errors = [se_n * 100, se_n1 * 100]
@@ -253,7 +254,7 @@ for bar, prob, err, cost in zip(bars, probs, errors, [cost_n, cost_n1]):
         color=COLOR_TEXT,
     )
 
-# --- Plot 2: Bootstrap Distribution of Risk Reduction ---
+# Plot 2: Bootstrap Distribution of Risk Reduction
 counts, _, _ = ax2.hist(
     boot_diffs * 100,
     bins=28,
