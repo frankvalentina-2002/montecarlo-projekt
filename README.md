@@ -39,3 +39,5 @@ python3 -m venv .venv
 * `requirements.txt`: Required Python packages (`numpy`, `matplotlib`, `pytest`)
 * `README.md`: Project documentation and reproduction guide
 
+## 6. Sources
+* **Methodological Literature:**
