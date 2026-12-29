@@ -1,4 +1,4 @@
-# Monte Carlo Simulation: Emergency Power System
+# Monte Carlo Simulation: Emergency Power System Reliability
 
 ## 1. Research Question
 What is the optimal number of emergency power generators (600 kW each) for a hospital to minimize total expected costs and outage risks given failure probabilities and fuel consumption?
