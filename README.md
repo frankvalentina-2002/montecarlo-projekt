@@ -40,4 +40,55 @@ python3 -m venv .venv
 * `README.md`: Project documentation and reproduction guide
 
 ## 6. Sources
-* **Methodological Literature:**
+### Methodological Literature (Simulation & Statistics)
+* **Law, A. M. (2015).** *Simulation Modeling and Analysis* (5th ed.). McGraw-Hill Education.
+  * Standard reference for Inverse Transform Sampling (Ch. 8), Comparing Alternative System Configurations via Common Random Numbers (Ch. 10), and Variance-Reduction Techniques / Antithetic Variates (Ch. 11).
+  * Publisher link: [McGraw-Hill Education](https://www.mheducation.com/highered/product/simulation-modeling-and-analysis-law.html)
+* **Efron, B., & Tibshirani, R. J. (1993).** *An Introduction to the Bootstrap*. Chapman & Hall/CRC.
+  * Foundational reference for non-parametric bootstrap resampling and percentile confidence intervals (Ch. 6 & 13).
+  * Publisher link: [Routledge / CRC Press](https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780412042317)
+
+### Technical Standards & Domain Assumptions (Emergency Power Systems)
+* **DIN VDE 0100-710 (IEC 60364-7-710).** *Low-voltage electrical installations – Part 7-710: Requirements for special installations or locations – Medical locations*.
+  * German/international regulatory standard defining safety power supply requirements, switchover times, and minimum autonomy durations in hospitals.
+  * Overview: [VDE Verlag](https://vde-verlag.de/) / [Elektrofachkraft Fachartikel](https://www.elektrofachkraft.de/sicheres-arbeiten/vde-0100-710-norm-fuer-niederspannungsanlagen-in-praxen-und-kliniken)
+* **IEEE Std 446-1995 (IEEE Orange Book).** *IEEE Recommended Practice for Emergency and Standby Power Systems for Industrial and Commercial Applications*.
+  * Engineering standard for reliability modeling, generator sizing, fuel storage, and maintenance practices of standby power systems (Ch. 8–10).
+  * Standard reference: [IEEE Standards Association](https://standards.ieee.org/ieee/446/669/)
+* **Technical & Economic Parameter Calibration:**
+  * Specific fuel consumption (`0.27 L/kWh` at full load plus part-load penalty) and unit rating (`600 kW` / `~750 kVA`) are calibrated to typical commercial diesel standby generator specifications (e.g., MTU, Caterpillar, Cummins).
+  * Outage duration distribution (`Weibull, k = 0.85, scale = 2.0`), start reliability (`p = 0.96`), and maintenance/repair cost figures (`15,000 EUR/yr`, `8,000 EUR/defect`) are stylized modeling assumptions chosen to reflect realistic hospital risk-cost trade-offs.
+
+### Software & Libraries
+* **NumPy (`numpy`):** Harris, C. R., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362. [numpy.org](https://numpy.org)
+* **Matplotlib (`matplotlib`):** Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95. [matplotlib.org](https://matplotlib.org)
+* **pytest (`pytest`):** Krekel, H., et al. pytest testing framework. [docs.pytest.org](https://pytest.org)
+## 6. Sources
+
+### Course Material
+* **Mangold, B. (2026).** *SimTools (Simulation Tools)* – Lecture Notes (3rd Semester, B.Sc. Social Data Science & Communication, TH Nürnberg Georg Simon Ohm).
+  * Core concepts applied: Monte Carlo simulation design, Inverse Transform Sampling, Common Random Numbers (CRN), Variance-Reduction Techniques (Antithetic Variates), and non-parametric Bootstrap confidence intervals.
+
+### Methodological Literature (Simulation & Statistics)
+* **Law, A. M. (2015).** *Simulation Modeling and Analysis* (5th ed.). McGraw-Hill Education.
+  * Standard reference for Inverse Transform Sampling (Ch. 8), Comparing Alternative System Configurations via Common Random Numbers (Ch. 10), and Variance-Reduction Techniques / Antithetic Variates (Ch. 11).
+  * Publisher link: [McGraw-Hill Education](https://www.mheducation.com/highered/product/simulation-modeling-and-analysis-law.html)
+* **Efron, B., & Tibshirani, R. J. (1993).** *An Introduction to the Bootstrap*. Chapman & Hall/CRC.
+  * Foundational reference for non-parametric bootstrap resampling and percentile confidence intervals (Ch. 6 & 13).
+  * Publisher link: [Routledge / CRC Press](https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780412042317)
+
+### Technical Standards & Domain Assumptions (Emergency Power Systems)
+* **DIN VDE 0100-710 (IEC 60364-7-710).** *Low-voltage electrical installations – Part 7-710: Requirements for special installations or locations – Medical locations*.
+  * German/international regulatory standard defining safety power supply requirements, switchover times, and minimum autonomy durations in hospitals.
+  * Overview: [VDE Verlag](https://vde-verlag.de/) / [Elektrofachkraft Fachartikel](https://www.elektrofachkraft.de/sicheres-arbeiten/vde-0100-710-norm-fuer-niederspannungsanlagen-in-praxen-und-kliniken)
+* **IEEE Std 446-1995 (IEEE Orange Book).** *IEEE Recommended Practice for Emergency and Standby Power Systems for Industrial and Commercial Applications*.
+  * Engineering standard for reliability modeling, generator sizing, fuel storage, and maintenance practices of standby power systems (Ch. 8–10).
+  * Standard reference: [IEEE Standards Association](https://standards.ieee.org/ieee/446/669/)
+* **Technical & Economic Parameter Calibration:**
+  * Specific fuel consumption (`0.27 L/kWh` at full load plus part-load penalty) and unit rating (`600 kW` / `~750 kVA`) are calibrated to typical commercial diesel standby generator specifications (e.g., MTU, Caterpillar, Cummins).
+  * Outage duration distribution (`Weibull, k = 0.85, scale = 2.0`), start reliability (`p = 0.96`), and maintenance/repair cost figures (`15,000 EUR/yr`, `8,000 EUR/defect`) are stylized modeling assumptions chosen to reflect realistic hospital risk-cost trade-offs.
+
+### Software & Libraries
+* **NumPy (`numpy`):** Harris, C. R., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362. [numpy.org](https://numpy.org)
+* **Matplotlib (`matplotlib`):** Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95. [matplotlib.org](https://matplotlib.org)
+* **pytest (`pytest`):** Krekel, H., et al. pytest testing framework. [docs.pytest.org](https://pytest.org)
