@@ -10,7 +10,7 @@ What is the optimal number of emergency power generators (600 kW each) for a hos
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pytest test -q
+.venv/bin/python -m pytest tests -q
 .venv/bin/python src/simulation.py
 ```
 
@@ -35,7 +35,7 @@ python3 -m venv .venv
 * `data/`: Not used (all input data is generated synthetically via Monte Carlo simulation)
 * `reports/`: Generated result tables and figures (`reports/figures/`)
 * `src/`: Simulation source code (`src/simulation.py`)
-* `test/`: Automated reproducibility tests (`test/test_simulation.py`)
+* `tests/`: Automated reproducibility tests (`tests/test_simulation.py`)
 * `requirements.txt`: Required Python packages (`numpy`, `matplotlib`, `pytest`)
 * `README.md`: Project documentation and reproduction guide
 
