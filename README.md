@@ -18,6 +18,7 @@ python3 -m venv .venv
 * **Seed:** `42`
 * **Sample Size / Replications:** `N = 20,000`
 * **Output Location:** Results and figures are saved automatically in `reports/` (`results.csv` and `reports/figures/`).
+* **Visualization Accessibility:** All generated figures use a colorblind-safe blue/slate-gray palette combined with distinct line styles (solid vs. dashed) to ensure full readability for individuals with red-green color vision deficiency (deuteranopia/protanopia).
 * **Point Estimates & Standard Errors:**
   * **System $n$ (2 Generators):** Failure probability `5.71%` (`SE = 0.164%`), expected annual cost `30,076.00 EUR`
   * **System $n+1$ (3 Generators):** Failure probability `0.33%` (`SE = 0.040%`), expected annual cost `45,123.20 EUR`
