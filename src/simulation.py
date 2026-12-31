@@ -1,3 +1,5 @@
+"""Monte Carlo simulation of hospital emergency power system reliability (n vs. n+1)."""
+
 import csv
 from pathlib import Path
 import numpy as np
